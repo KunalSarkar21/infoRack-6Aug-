@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Asset - Inventory Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Customizing Tailwind's default colors with your palette */
+        /* These variables are for reference, actual usage is via tailwind.config.js */
+        :root {
+            --color-primary: #1be7ff;
+            --color-success: #6eeb83;
+            --color-secondary-accent: #e4ff1a;
+            --color-tertiary-accent: #e8aa14;
+            --color-destructive: #ff5714;
+            --color-bg-light: #f0f4f5;
+            --color-text-dark: #101718;
+            --color-text-muted: #5e858d;
+        }
+    </style>
+    <script>
+        // Tailwind CSS configuration to extend theme with custom colors
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        // Using 'Inter' as the primary sans-serif font
+                        sans: ['Inter', '"Noto Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        // Your custom color palette
+                        'primary': '#1be7ff',
+                        'primary-dark': '#00b8e6', /* Defined a darker shade for hover effect */
+                        'success': '#6eeb83',
+                        'secondary-accent': '#e4ff1a',
+                        'tertiary-accent': '#e8aa14',
+                        'destructive': '#ff5714',
+                        'bg-light': '#f0f4f5',
+                        'text-dark': '#101718',
+                        'text-muted': '#5e858d',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-50 to-bg-light p-4 sm:p-6 lg:p-8 font-sans text-text-dark">
+    <div class="relative flex size-full min-h-screen flex-col bg-white group/design-root overflow-x-hidden rounded-xl shadow-xl">
+        <div class="layout-container flex h-full grow flex-col">
+            <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-bg-light px-4 sm:px-10 py-3 bg-white rounded-t-xl">
+                <div class="flex items-center gap-2 sm:gap-4 text-text-dark">
+                    <div class="size-6 sm:size-8">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path></svg>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight tracking-[-0.02em] bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary-accent">
+                        AssetTrack
+                    </h2>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-text-muted text-base sm:text-lg"><span class="font-semibold text-text-dark">Admin</span></span>
+                    <button
+                        class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-destructive text-white text-sm font-bold leading-normal tracking-[0.015em] shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:scale-105"
+                    >
+                        <span class="truncate">Logout</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="px-4 sm:px-10 lg:px-20 flex flex-1 justify-center py-5">
+                <div class="layout-content-container flex flex-col max-w-[900px] flex-1 w-full">
+                    <div class="flex flex-wrap justify-between gap-3 p-4">
+                        <p class="text-text-dark tracking-tight text-3xl sm:text-4xl font-extrabold leading-tight min-w-72">Edit Asset</p>
+                    </div>
+
+                    <form action="{% url 'asset_edit' asset.id %}" method="post" enctype="multipart/form-data" class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                        {% csrf_token %}
+                        <h3 class="text-xl font-semibold text-text-dark mb-4 border-b pb-2 border-bg-light">General Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="sn_no" class="block text-sm font-medium text-text-dark mb-1">SN NO <span class="text-red-500">*</span></label>
+                                <input type="text" id="sn_no" name="sn_no" placeholder="e.g., SN001" value="{{ asset.sn_no }}" required
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                            <div>
+                                <label for="asset_tag" class="block text-sm font-medium text-text-dark mb-1">Asset Tag <span class="text-red-500">*</span></label>
+                                <input type="text" id="asset_tag" name="asset_tag" placeholder="e.g., AT-LAP-001" value="{{ asset.asset_tag }}" required
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                            <div>
+                                <label for="computer_name" class="block text-sm font-medium text-text-dark mb-1">Computer Name <span class="text-red-500">*</span></label>
+                                <input type="text" id="computer_name" name="computer_name" placeholder="e.g., Dev-Workstation-01" value="{{ asset.computer_name }}" required
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                            <div>
+                                <label for="pc_serial_no" class="block text-sm font-medium text-text-dark mb-1">PC Serial No <span class="text-red-500">*</span></label>
+                                <input type="text" id="pc_serial_no" name="pc_serial_no" placeholder="e.g., PC-SER-XYZ123" value="{{ asset.pc_serial_no }}" required
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                            <div>
+                                <label for="system_model_no" class="block text-sm font-medium text-text-dark mb-1">System Model No</label>
+                                <input type="text" id="system_model_no" name="system_model_no" placeholder="e.g., Dell OptiPlex 3080" value="{{ asset.system_model_no }}"
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-text-dark mb-4 border-b pb-2 border-bg-light mt-8">Hardware Specifications</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="processor" class="block text-sm font-medium text-text-dark mb-1">Processor</label>
+                                <input type="text" id="processor" name="processor" placeholder="e.g., Intel Core i7-11700" value="{{ asset.processor }}"
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                            <div>
+                                <label for="ram" class="block text-sm font-medium text-text-dark mb-1">RAM</label>
+                                <input type="text" id="ram" name="ram" placeholder="e.g., 16GB DDR4" value="{{ asset.ram }}"
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                            <div>
+                                <label for="hdd_ssd" class="block text-sm font-medium text-text-dark mb-1">HDD/SSD</label>
+                                <input type="text" id="hdd_ssd" name="hdd_ssd" placeholder="e.g., 512GB SSD" value="{{ asset.hdd_ssd }}"
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-text-dark mb-4 border-b pb-2 border-bg-light mt-8">Network Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="mac_address" class="block text-sm font-medium text-text-dark mb-1">MAC Address</label>
+                                <input type="text" id="mac_address" name="mac_address" placeholder="e.g., 00:1A:2B:3C:4D:5E" value="{{ asset.mac_address }}"
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                            <div>
+                                <label for="ip_address" class="block text-sm font-medium text-text-dark mb-1">IP Address</label>
+                                <input type="text" id="ip_address" name="ip_address" placeholder="e.g., 192.168.1.10" value="{{ asset.ip_address }}"
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                            <div>
+                                <label for="subnet" class="block text-sm font-medium text-text-dark mb-1">Subnet</label>
+                                <input type="text" id="subnet" name="subnet" placeholder="e.g., 255.255.255.0" value="{{ asset.subnet }}"
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                            <div>
+                                <label for="gateway" class="block text-sm font-medium text-text-dark mb-1">Gateway</label>
+                                <input type="text" id="gateway" name="gateway" placeholder="e.g., 192.168.1.1" value="{{ asset.gateway }}"
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-text-dark mb-4 border-b pb-2 border-bg-light mt-8">Software & Licensing</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="windows_version" class="block text-sm font-medium text-text-dark mb-1">Operating System</label>
+                                <select id="windows_version" name="windows_version"
+                                    class="form-select w-full rounded-lg border-bg-light bg-bg-light text-text-dark focus:border-primary focus:ring-primary shadow-sm">
+                                    <option value="">Select OS Version</option>
+                                    <option value="Windows 11 Pro" {% if asset.windows_version == 'Windows 11 Pro' %}selected{% endif %}>Windows 11 Pro</option>
+                                    <option value="Windows 11 Home" {% if asset.windows_version == 'Windows 11 Home' %}selected{% endif %}>Windows 11 Home</option>
+                                    <option value="Windows 10 Pro" {% if asset.windows_version == 'Windows 10 Pro' %}selected{% endif %}>Windows 10 Pro</option>
+                                    <option value="Windows 10 Home" {% if asset.windows_version == 'Windows 10 Home' %}selected{% endif %}>Windows 10 Home</option>
+                                    <option value="macOS Sonoma" {% if asset.windows_version == 'macOS Sonoma' %}selected{% endif %}>macOS Sonoma</option>
+                                    <option value="Linux" {% if asset.windows_version == 'Linux' %}selected{% endif %}>Linux</option>
+                                    <option value="Other" {% if asset.windows_version == 'Other' %}selected{% endif %}>Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="license_no" class="block text-sm font-medium text-text-dark mb-1">OS License No</label>
+                                <input type="text" id="license_no" name="license_no" placeholder="e.g., WIN-PRO-XYZ-789" value="{{ asset.license_no }}"
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                            <div>
+                                <label for="microsoft_office" class="block text-sm font-medium text-text-dark mb-1">Microsoft Office</label>
+                                <select id="microsoft_office" name="microsoft_office"
+                                    class="form-select w-full rounded-lg border-bg-light bg-bg-light text-text-dark focus:border-primary focus:ring-primary shadow-sm">
+                                    <option value="">Select Office Version</option>
+                                    <option value="Office 365" {% if asset.microsoft_office == 'Office 365' %}selected{% endif %}>Office 365</option>
+                                    <option value="Office 2021" {% if asset.microsoft_office == 'Office 2021' %}selected{% endif %}>Office 2021</option>
+                                    <option value="Office 2019" {% if asset.microsoft_office == 'Office 2019' %}selected{% endif %}>Office 2019</option>
+                                    <option value="None" {% if asset.microsoft_office == 'None' %}selected{% endif %}>None</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="ms_office_license" class="block text-sm font-medium text-text-dark mb-1">MS Office License</label>
+                                <input type="text" id="ms_office_license" name="ms_office_license" placeholder="e.g., MS-OFF-ABC-123" value="{{ asset.ms_office_license }}"
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-text-dark mb-4 border-b pb-2 border-bg-light mt-8">Assignment Details</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="allotted_to" class="block text-sm font-medium text-text-dark mb-1">Allotted To</label>
+                                <input type="text" id="allotted_to" name="allotted_to" placeholder="e.g., Jane Doe" value="{{ asset.allotted_to }}"
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                            <div>
+                                <label for="contact_no" class="block text-sm font-medium text-text-dark mb-1">Contact No</label>
+                                <input type="tel" id="contact_no" name="contact_no" placeholder="e.g., +91 9876543210" value="{{ asset.contact_no }}"
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                            <div>
+                                <label for="invoice_image_upload" class="block text-sm font-medium text-text-dark mb-1">Invoice Image (Optional)</label>
+                                <input type="file" id="invoice_image_upload" name="invoice_image" accept="image/*"
+                                    class="block w-full text-sm text-text-dark file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-bg-light file:text-text-dark hover:file:bg-gray-200 file:cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent rounded-lg shadow-sm" />
+                                <div class="mt-2 p-2 border border-bg-light rounded-lg bg-bg-light flex items-center justify-center min-h-[100px] overflow-hidden">
+                                    {% if asset.invoice_image %}
+                                        <img id="invoice_image_preview" src="{{ asset.invoice_image.url }}" alt="Invoice Image Preview" class="max-w-full max-h-[150px] object-contain rounded-md" />
+                                        <p id="invoice_na_text" class="text-text-muted text-sm italic hidden">N/A</p>
+                                    {% else %}
+                                        <img id="invoice_image_preview" src="#" alt="Invoice Image Preview" class="max-w-full max-h-[150px] object-contain rounded-md hidden" />
+                                        <p id="invoice_na_text" class="text-text-muted text-sm italic">N/A</p>
+                                    {% endif %}
+                                </div>
+                                {% if asset.invoice_image %}
+                                    <div class="mt-2 flex items-center">
+                                        <input type="checkbox" id="remove_invoice_image" name="remove_invoice_image" class="form-checkbox h-4 w-4 text-destructive border-gray-300 rounded focus:ring-destructive">
+                                        <label for="remove_invoice_image" class="ml-2 text-sm text-text-muted">Remove existing image</label>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="col-span-1 md:col-span-2 flex justify-end gap-4 mt-8">
+                            <button type="button" onclick="window.history.back()"
+                                class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-bg-light text-text-dark text-sm font-bold leading-normal tracking-[0.015em] shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                                <span class="truncate">Cancel</span>
+                            </button>
+                            <button type="submit"
+                                class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-text-dark text-sm font-bold leading-normal tracking-[0.015em] shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                                <span class="truncate">Save Changes</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+   <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const invoiceImageUpload = document.getElementById('invoice_image_upload');
+        const invoiceImagePreview = document.getElementById('invoice_image_preview');
+        const invoiceNaText = document.getElementById('invoice_na_text');
+        const removeInvoiceImageCheckbox = document.getElementById('remove_invoice_image');
+        
+        // Function to update the image preview
+        function updateImagePreview() {
+            if (invoiceImageUpload.files && invoiceImageUpload.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    invoiceImagePreview.src = e.target.result;
+                    invoiceImagePreview.classList.remove('hidden');
+                    invoiceNaText.classList.add('hidden');
+                    if (removeInvoiceImageCheckbox) {
+                       removeInvoiceImageCheckbox.checked = false;
+                    }
+                };
+                reader.readAsDataURL(invoiceImageUpload.files[0]);
+            }
+        }
+        
+        // Add event listener for when a file is selected
+        invoiceImageUpload.addEventListener('change', updateImagePreview);
+        
+        if (removeInvoiceImageCheckbox) {
+            removeInvoiceImageCheckbox.addEventListener('change', function() {
+                if (this.checked) {
+                    invoiceImagePreview.classList.add('hidden');
+                    invoiceNaText.classList.remove('hidden');
+                } else {
+                    // This is the problematic part. Let's fix it with a better check.
+                    // Instead of a string comparison, we'll check if the image exists.
+                    // This is handled in the Django template part itself, so this JS isn't strictly needed for the GET request.
+                    // However, we can improve the JS to handle the case gracefully.
+                    {% if asset.invoice_image %}
+                         // Revert to showing the existing image if the checkbox is unchecked
+                         invoiceImagePreview.src = "{{ asset.invoice_image.url }}";
+                         invoiceImagePreview.classList.remove('hidden');
+                         invoiceNaText.classList.add('hidden');
+                    {% else %}
+                         // No existing image, keep it hidden and show "N/A"
+                         invoiceImagePreview.classList.add('hidden');
+                         invoiceNaText.classList.remove('hidden');
+                    {% endif %}
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>

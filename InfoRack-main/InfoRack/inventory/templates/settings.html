@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Inventory Management</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter and Noto Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Customizing Tailwind's default colors with your palette */
+        /* These variables are for reference, actual usage is via tailwind.config.js */
+        :root {
+            --color-primary: #1be7ff;
+            --color-success: #6eeb83;
+            --color-secondary-accent: #e4ff1a;
+            --color-tertiary-accent: #e8aa14;
+            --color-destructive: #ff5714;
+            --color-bg-light: #f0f4f5;
+            --color-text-dark: #101718;
+            --color-text-muted: #5e858d;
+        }
+    </style>
+    <script>
+        // Tailwind CSS configuration to extend theme with custom colors
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        // Using 'Inter' as the primary sans-serif font
+                        sans: ['Inter', '"Noto Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        // Your custom color palette
+                        'primary': '#1be7ff',
+                        'primary-dark': '#00b8e6', /* Defined a darker shade for hover effect */
+                        'success': '#6eeb83',
+                        'secondary-accent': '#e4ff1a',
+                        'tertiary-accent': '#e8aa14',
+                        'destructive': '#ff5714',
+                        'bg-light': '#f0f4f5',
+                        'text-dark': '#101718',
+                        'text-muted': '#5e858d',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-50 to-bg-light p-4 sm:p-6 lg:p-8 font-sans text-text-dark flex items-center justify-center">
+    <!-- Main container for the design root -->
+    <div class="relative flex flex-col bg-white group/design-root overflow-hidden rounded-xl shadow-xl w-full max-w-2xl mx-auto">
+        <div class="layout-container flex h-full grow flex-col">
+            <!-- Header Section (reused for consistency) -->
+            <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-bg-light px-4 sm:px-10 py-3 bg-white rounded-t-xl">
+                <div class="flex items-center gap-2 sm:gap-4 text-text-dark">
+                    <!-- Logo SVG -->
+                    <div class="size-6 sm:size-8">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path></svg>
+                    </div>
+                    <!-- App Title with enhanced styling -->
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight tracking-[-0.02em] bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary-accent">
+                        AssetTrack
+                    </h2>
+                </div>
+                <!-- User Info and Logout Button -->
+                <div class="flex items-center space-x-4">
+                    <span class="text-text-muted text-base sm:text-lg"><span class="font-semibold text-text-dark">Admin</span></span>
+                    <button
+                        class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-destructive text-white text-sm font-bold leading-normal tracking-[0.015em] shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:scale-105"
+                    >
+                        <span class="truncate">Logout</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Content Area - Settings Form -->
+            <div class="px-4 sm:px-10 lg:px-12 flex flex-1 justify-center py-8">
+                <div class="layout-content-container flex flex-col w-full">
+                    <!-- Page Title -->
+                    <div class="flex flex-wrap justify-between gap-3 p-4">
+                        <p class="text-text-dark tracking-tight text-3xl sm:text-4xl font-extrabold leading-tight min-w-72">Settings</p>
+                    </div>
+
+                    <!-- Settings Form Section -->
+                    <form class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                        <!-- General Settings -->
+                        <h3 class="text-xl font-semibold text-text-dark mb-4 border-b pb-2 border-bg-light">General Settings</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <!-- Default View -->
+                            <div>
+                                <label for="default_view" class="block text-sm font-medium text-text-dark mb-1">Default View</label>
+                                <select id="default_view" name="default_view"
+                                    class="form-select w-full rounded-lg border-bg-light bg-bg-light text-text-dark focus:border-primary focus:ring-primary shadow-sm">
+                                    <option value="dashboard">Dashboard</option>
+                                    <option value="all_assets">All Assets List</option>
+                                </select>
+                            </div>
+                            <!-- Items per page -->
+                            <div>
+                                <label for="items_per_page" class="block text-sm font-medium text-text-dark mb-1">Items per page</label>
+                                <input type="number" id="items_per_page" name="items_per_page" placeholder="e.g., 10, 25, 50" value="25" min="5"
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                        </div>
+
+                        <!-- User Profile Settings -->
+                        <h3 class="text-xl font-semibold text-text-dark mb-4 border-b pb-2 border-bg-light mt-8">User Profile</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <!-- Full Name -->
+                            <div>
+                                <label for="full_name" class="block text-sm font-medium text-text-dark mb-1">Full Name</label>
+                                <input type="text" id="full_name" name="full_name" placeholder="e.g., Admin User" value="Admin User"
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                            <!-- Email Address -->
+                            <div>
+                                <label for="email_address" class="block text-sm font-medium text-text-dark mb-1">Email Address</label>
+                                <input type="email" id="email_address" name="email_address" placeholder="e.g., admin@example.com" value="admin@example.com"
+                                    class="form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm" />
+                            </div>
+                            <!-- Change Password Button -->
+                            <div class="col-span-1 md:col-span-2">
+                                <button type="button"
+                                    class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-bg-light text-text-dark text-sm font-bold leading-normal tracking-[0.015em] shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                                    <span class="truncate">Change Password</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Notification Settings -->
+                        <h3 class="text-xl font-semibold text-text-dark mb-4 border-b pb-2 border-bg-light mt-8">Notifications</h3>
+                        <div class="grid grid-cols-1 gap-4 mb-6">
+                            <!-- Email Notifications Toggle -->
+                            <div class="flex items-center">
+                                <input type="checkbox" id="email_notifications" name="email_notifications" checked
+                                    class="form-checkbox h-5 w-5 text-primary rounded border-bg-light focus:ring-primary" />
+                                <label for="email_notifications" class="ml-2 block text-sm font-medium text-text-dark">Receive email notifications</label>
+                            </div>
+                            <!-- In-app Notifications Toggle -->
+                            <div class="flex items-center">
+                                <input type="checkbox" id="inapp_notifications" name="inapp_notifications"
+                                    class="form-checkbox h-5 w-5 text-primary rounded border-bg-light focus:ring-primary" />
+                                <label for="inapp_notifications" class="ml-2 block text-sm font-medium text-text-dark">Receive in-app notifications</label>
+                            </div>
+                        </div>
+
+                        <!-- Save Changes Button -->
+                        <div class="col-span-1 md:col-span-2 flex justify-end gap-4 mt-8">
+                            <button type="button"
+                                class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-bg-light text-text-dark text-sm font-bold leading-normal tracking-[0.015em] shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                                <span class="truncate">Cancel</span>
+                            </button>
+                            <button type="submit"
+                                class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-text-dark text-sm font-bold leading-normal tracking-[0.015em] shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                                <span class="truncate">Save Settings</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

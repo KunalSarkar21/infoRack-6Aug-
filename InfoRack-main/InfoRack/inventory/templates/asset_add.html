@@ -1,0 +1,272 @@
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Asset - Inventory Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Customizing Tailwind's default colors with your palette */
+        /* These variables are for reference, actual usage is via tailwind.config.js */
+        :root {
+            --color-primary: #1be7ff;
+            --color-success: #6eeb83;
+            --color-secondary-accent: #e4ff1a;
+            --color-tertiary-accent: #e8aa14;
+            --color-destructive: #ff5714;
+            --color-bg-light: #f0f4f5;
+            --color-text-dark: #101718;
+            --color-text-muted: #5e858d;
+        }
+    </style>
+    <script>
+        // Tailwind CSS configuration to extend theme with custom colors
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        // Using 'Inter' as the primary sans-serif font
+                        sans: ['Inter', '"Noto Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        // Your custom color palette
+                        'primary': '#1be7ff',
+                        'primary-dark': '#00b8e6', /* Defined a darker shade for hover effect */
+                        'success': '#6eeb83',
+                        'secondary-accent': '#e4ff1a',
+                        'tertiary-accent': '#e8aa14',
+                        'destructive': '#ff5714',
+                        'bg-light': '#f0f4f5',
+                        'text-dark': '#101718',
+                        'text-muted': '#5e858d',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-50 to-bg-light p-4 sm:p-6 lg:p-8 font-sans text-text-dark">
+    <div class="relative flex size-full min-h-screen flex-col bg-white group/design-root overflow-x-hidden rounded-xl shadow-xl">
+        <div class="layout-container flex h-full grow flex-col">
+            <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-bg-light px-4 sm:px-10 py-3 bg-white rounded-t-xl">
+                <div class="flex items-center gap-2 sm:gap-4 text-text-dark">
+                    <div class="size-6 sm:size-8">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path></svg>
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight tracking-[-0.02em] bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary-accent">
+                        AssetTrack
+                    </h2>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-text-muted text-base sm:text-lg"><span class="font-semibold text-text-dark">{{ request.user.username }}</span></span>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-destructive text-white text-sm font-bold leading-normal tracking-[0.015em] shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                            <span class="truncate">Logout</span>
+                        </button>
+                    </form>
+                </div>
+            </header>
+
+            <div class="px-4 sm:px-10 lg:px-20 flex flex-1 justify-center py-5">
+                <div class="layout-content-container flex flex-col max-w-[900px] flex-1 w-full">
+                    <div class="flex flex-wrap justify-between items-center gap-3 p-4">
+                        <p class="text-text-dark tracking-tight text-3xl sm:text-4xl font-extrabold leading-tight min-w-72">Add New Asset</p>
+                        <a href="{% url 'bulk_upload' %}"
+                           class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-bg-light text-text-dark text-sm font-bold leading-normal tracking-[0.015em] shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:scale-105 hover:bg-gray-200">
+                            <span class="truncate">Bulk Upload</span>
+                        </a>
+                    </div>
+
+                    <form method="POST" action="{% url 'asset_add' %}" class="bg-white p-6 sm:p-8 rounded-xl shadow-lg" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {% if form.errors %}
+                            <div class="bg-destructive text-white p-4 rounded-lg mb-4">
+                                <p class="font-bold">Please correct the following errors:</p>
+                                <ul>
+                                    {% for field, errors in form.errors.items %}
+                                        <li>{{ field|title }}: {% for error in errors %}{{ error }}{% endfor %}</li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        {% endif %}
+                        <h3 class="text-xl font-semibold text-text-dark mb-4 border-b pb-2 border-bg-light">General Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="{{ form.sn_no.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">SN NO <span class="text-red-500"></span></label>
+                                {{ form.sn_no|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., SN001" }}
+                                <p class="text-destructive text-sm">{{ form.sn_no.errors }}</p>
+                            </div>
+                            
+                            <!-- 📌 CORRECTED: Use form.department_name here -->
+                            <div>
+                                <label for="{{ form.department.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">Department <span class="text-red-500">*</span></label>
+                                {{ form.department|add_class:"form-select w-full rounded-lg border-bg-light bg-bg-light text-text-dark focus:border-primary focus:ring-primary shadow-sm h-12" }}
+                                <p class="text-destructive text-sm">{{ form.department.errors }}</p>
+                            </div>
+                            
+                            <div>
+                                <label for="{{ form.asset_tag.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">Asset Tag <span class="text-red-500"></span></label>
+                                {{ form.asset_tag|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., AT-LAP-001"}}
+                                <p class="text-destructive text-sm">{{ form.asset_tag.errors }}</p>
+                            </div>
+                            <div>
+                                <label for="{{ form.computer_name.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">Computer Name <span class="text-red-500"></span></label>
+                                {{ form.computer_name|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., Dev-Workstation-01"}}
+                                <p class="text-destructive text-sm">{{ form.computer_name.errors }}</p>
+                            </div>
+                            <div>
+                                <label for="{{ form.pc_serial_no.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">PC Serial No <span class="text-red-500"></span></label>
+                                {{ form.pc_serial_no|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., PC-SER-XYZ123" }}
+                                <p class="text-destructive text-sm">{{ form.pc_serial_no.errors }}</p>
+                            </div>
+                            <div>
+                                <label for="{{ form.system_model_no.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">System Model No</label>
+                                {{ form.system_model_no|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., Dell OptiPlex 3080" }}
+                                <p class="text-destructive text-sm">{{ form.system_model_no.errors }}</p>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-text-dark mb-4 border-b pb-2 border-bg-light mt-8">Hardware Specifications</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="{{ form.processor.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">Processor</label>
+                                {{ form.processor|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., Intel Core i7-11700" }}
+                                <p class="text-destructive text-sm">{{ form.processor.errors }}</p>
+                            </div>
+                            <div>
+                                <label for="{{ form.ram.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">RAM</labeL>
+                                {{ form.ram|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., 16GB DDR4" }}
+                                <p class="text-destructive text-sm">{{ form.ram.errors }}</p>
+                            </div>
+                            <div>
+                                <label for="{{ form.hdd_ssd.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">HDD/SSD</label>
+                                {{ form.hdd_ssd|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., 512GB SSD" }}
+                                <p class="text-destructive text-sm">{{ form.hdd_ssd.errors }}</p>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-text-dark mb-4 border-b pb-2 border-bg-light mt-8">Network Information</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="{{ form.mac_address.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">MAC Address</label>
+                                {{ form.mac_address|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., 00:1A:2B:3C:4D:5E" }}
+                                <p class="text-destructive text-sm">{{ form.mac_address.errors }}</p>
+                            </div>
+                            <div>
+                                <label for="{{ form.ip_address.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">IP Address</label>
+                                {{ form.ip_address|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., 192.168.1.10" }}
+                                <p class="text-destructive text-sm">{{ form.ip_address.errors }}</p>
+                            </div>
+                            <div>
+                                <label for="{{ form.subnet.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">Subnet</label>
+                                {{ form.subnet|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., 255.255.255.0" }}
+                                <p class="text-destructive text-sm">{{ form.subnet.errors }}</p>
+                            </div>
+                            <div>
+                                <label for="{{ form.gateway.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">Gateway</label>
+                                {{ form.gateway|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., 192.168.1.1" }}
+                                <p class="text-destructive text-sm">{{ form.gateway.errors }}</p>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-text-dark mb-4 border-b pb-2 border-bg-light mt-8">Software & Licensing</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="{{ form.windows_version.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">Operating System</label>
+                                {{ form.windows_version|add_class:"form-select w-full rounded-lg border-bg-light bg-bg-light text-text-dark focus:border-primary focus:ring-primary shadow-sm" }}
+                                <p class="text-destructive text-sm">{{ form.windows_version.errors }}</p>
+                            </div>
+                            <div>
+                                <label for="{{ form.license_no.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">OS License No</label>
+                                {{ form.license_no|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., WIN-PRO-XYZ-789" }}
+                                <p class="text-destructive text-sm">{{ form.license_no.errors }}</p>
+                            </div>
+                            <div>
+                                <label for="{{ form.microsoft_office.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">Microsoft Office</label>
+                                {{ form.microsoft_office|add_class:"form-select w-full rounded-lg border-bg-light bg-bg-light text-text-dark focus:border-primary focus:ring-primary shadow-sm" }}
+                                <p class="text-destructive text-sm">{{ form.microsoft_office.errors }}</p>
+                            </div>
+                            <div>
+                                <label for="{{ form.ms_office_license.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">MS Office License</label>
+                                {{ form.ms_office_license|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., MS-OFF-ABC-123" }}
+                                <p class="text-destructive text-sm">{{ form.ms_office_license.errors }}</p>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-semibold text-text-dark mb-4 border-b pb-2 border-bg-light mt-8">Assignment Details</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <!-- Allotted To - This remains a separate text input -->
+                            <div>
+                                <label for="{{ form.allotted_to.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">Allotted To</label>
+                                {{ form.allotted_to|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., Jane Doe" }}
+                                <p class="text-destructive text-sm">{{ form.allotted_to.errors }}</p>
+                            </div>
+                            <div>
+                                <label for="{{ form.contact_no.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">Contact No</label>
+                                {{ form.contact_no|add_class:"form-input w-full rounded-lg border-bg-light bg-bg-light text-text-dark placeholder:text-text-muted focus:border-primary focus:ring-primary shadow-sm"|attr:"placeholder:e.g., +91 9876543210" }}
+                                <p class="text-destructive text-sm">{{ form.contact_no.errors }}</p>
+                            </div>
+                            <div>
+                                <label for="{{ form.invoice_image.id_for_label }}" class="block text-sm font-medium text-text-dark mb-1">Invoice Image (Optional)</label>
+                                {{ form.invoice_image|add_class:"block w-full text-sm text-text-dark file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-bg-light file:text-text-dark hover:file:bg-gray-200 file:cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent rounded-lg shadow-sm" }}
+                                <p class="text-destructive text-sm">{{ form.invoice_image.errors }}</p>
+                                <div class="mt-2 p-2 border border-bg-light rounded-lg bg-bg-light flex items-center justify-center min-h-[100px] overflow-hidden">
+                                    <img id="invoice_image_preview" src="#" alt="Invoice Image Preview" class="max-w-full max-h-[150px] object-contain hidden rounded-md" />
+                                    <p id="invoice_na_text" class="text-text-muted text-sm italic">N/A</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-span-1 md:col-span-2 flex justify-end gap-4 mt-8">
+                            <button type="button"
+                                class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-bg-light text-text-dark text-sm font-bold leading-normal tracking-[0.015em] shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                                <span class="truncate">Cancel</span>
+                            </button>
+                            <button type="submit"
+                                class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-text-dark text-sm font-bold leading-normal tracking-[0.015em] shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                                <span class="truncate">Save Asset</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const invoiceImageUpload = document.getElementById('id_invoice_image'); // Updated ID
+            const invoiceImagePreview = document.getElementById('invoice_image_preview');
+            const invoiceNaText = document.getElementById('invoice_na_text');
+
+            // Function to update the image preview
+            function updateImagePreview() {
+                // Add a check to ensure invoiceImageUpload is not null
+                if (invoiceImageUpload && invoiceImageUpload.files && invoiceImageUpload.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        invoiceImagePreview.src = e.target.result;
+                        invoiceImagePreview.classList.remove('hidden');
+                        invoiceNaText.classList.add('hidden');
+                    };
+                    reader.readAsDataURL(invoiceImageUpload.files[0]);
+                } else {
+                    invoiceImagePreview.src = '#';
+                    invoiceImagePreview.classList.add('hidden');
+                    invoiceNaText.classList.remove('hidden');
+                }
+            }
+
+            // Initial call to set the correct state (N/A if no file is pre-selected)
+            updateImagePreview();
+
+            // Add event listener for when a file is selected
+            if (invoiceImageUpload) { // Ensure the element exists before adding event listener
+                invoiceImageUpload.addEventListener('change', updateImagePreview);
+            }
+        });
+    </script>
+</body>
+</html>

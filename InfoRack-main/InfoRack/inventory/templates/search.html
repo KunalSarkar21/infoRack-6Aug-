@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Assets - Inventory Management</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter and Noto Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Customizing Tailwind's default colors with your palette */
+        /* These variables are for reference, actual usage is via tailwind.config.js */
+        :root {
+            --color-primary: #1be7ff;
+            --color-success: #6eeb83;
+            --color-secondary-accent: #e4ff1a;
+            --color-tertiary-accent: #e8aa14;
+            --color-destructive: #ff5714;
+            --color-bg-light: #f0f4f5;
+            --color-text-dark: #101718;
+            --color-text-muted: #5e858d;
+        }
+    </style>
+    <script>
+        // Tailwind CSS configuration to extend theme with custom colors
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        // Using 'Inter' as the primary sans-serif font
+                        sans: ['Inter', '"Noto Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        // Your custom color palette
+                        'primary': '#1be7ff',
+                        'primary-dark': '#00b8e6', /* Defined a darker shade for hover effect */
+                        'success': '#6eeb83',
+                        'secondary-accent': '#e4ff1a',
+                        'tertiary-accent': '#e8aa14',
+                        'destructive': '#ff5714',
+                        'bg-light': '#f0f4f5',
+                        'text-dark': '#101718',
+                        'text-muted': '#5e858d',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-50 to-bg-light p-4 sm:p-6 lg:p-8 font-sans text-text-dark">
+    <!-- Main container for the design root -->
+    <div class="relative flex size-full min-h-screen flex-col bg-white group/design-root overflow-x-hidden rounded-xl shadow-xl">
+        <div class="layout-container flex h-full grow flex-col">
+            <!-- Header Section (reused for consistency) -->
+            <header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-bg-light px-4 sm:px-10 py-3 bg-white rounded-t-xl">
+                <div class="flex items-center gap-2 sm:gap-4 text-text-dark">
+                    <!-- Logo SVG -->
+                    <div class="size-6 sm:size-8">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path></svg>
+                    </div>
+                    <!-- App Title -->
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight tracking-[-0.02em] bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary-accent">
+                        AssetTrack
+                    </h2>
+                </div>
+                <!-- User Info and Logout Button -->
+                <div class="flex items-center space-x-4">
+                    <span class="text-text-muted text-base sm:text-lg"><span class="font-semibold text-text-dark">{{ request.user.username }}</span></span>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-destructive text-white text-sm font-bold leading-normal tracking-[0.015em] shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                            <span class="truncate">Logout</span>
+                        </button>
+                    </form>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <div class="px-4 sm:px-10 lg:px-20 flex flex-1 justify-center py-5">
+                <div class="layout-content-container flex flex-col max-w-[900px] flex-1 w-full">
+                    <!-- Page Title -->
+                    <div class="flex flex-wrap justify-between gap-3 p-4">
+                        <p class="text-text-dark tracking-tight text-3xl sm:text-4xl font-extrabold leading-tight min-w-72">Search Assets</p>
+                    </div>
+
+                    <!-- Search Form Section -->
+                    <form action="{% url 'search_results' %}" method="get" class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-semibold text-text-dark mb-4 border-b pb-2 border-bg-light">Search Options</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <!-- Search Bar -->
+                            <div class="col-span-1 md:col-span-2">
+                                <label for="search_query" class="sr-only">Search Query</label>
+                                <div class="flex w-full flex-1 items-stretch rounded-lg h-12 shadow-sm">
+                                    <div
+                                        class="text-text-muted flex border-none bg-bg-light items-center justify-center pl-4 rounded-l-lg border-r-0"
+                                        data-icon="MagnifyingGlass" data-size="24px" data-weight="regular"
+                                    >
+                                        <!-- Search Icon -->
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24px" height="24px" fill="currentColor" viewBox="0 0 256 256">
+                                            <path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path>
+                                        </svg>
+                                    </div>
+                                    <input
+                                        type="text"
+                                        id="search_query"
+                                        name="q" {# Changed name to 'q' to match existing search_assets view #}
+                                        placeholder="Enter search term (e.g., SN001, Office-PC-01, John Doe)"
+                                        class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-text-dark focus:outline-none focus:ring-2 focus:ring-primary border-none bg-bg-light h-full placeholder:text-text-muted px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal"
+                                        value="{{ query|default:'' }}" {# Retain search query after submission #}
+                                    />
+                                </div>
+                            </div>
+
+                            <!-- Department Dropdown (Mandatory) -->
+                            <div>
+                                <label for="department_filter" class="block text-sm font-medium text-text-dark mb-1">Department <span class="text-red-500">*</span></label>
+                                <select id="department_filter" name="department_filter" required
+                                    class="form-select w-full rounded-lg border-bg-light bg-bg-light text-text-dark focus:border-primary focus:ring-primary shadow-sm h-12">
+                                    <option value="">Select Department</option>
+                                    <option value="all_departments" {% if department_filter == 'all_departments' %}selected{% endif %}>ALL departments</option>
+                                    <option value="DataCore" {% if department_filter == 'DataCore' %}selected{% endif %}>DataCore</option>
+                                    <option value="Conference Hall" {% if department_filter == 'Conference Hall' %}selected{% endif %}>Conference Hall</option>
+                                    <option value="IT Cell" {% if department_filter == 'IT Cell' %}selected{% endif %}>IT Cell</option>
+                                    <option value="3rd Floor Official" {% if department_filter == '3rd Floor Official' %}selected{% endif %}>3rd Floor Official</option>
+                                    <option value="2nd Floor Call Center" {% if department_filter == '2nd Floor Call Center' %}selected{% endif %}>2nd Floor Call Center</option>
+                                    <option value="2nd Floor Official" {% if department_filter == '2nd Floor Official' %}selected{% endif %}>2nd Floor Official</option>
+                                    <option value="1" {% if department_filter == '1' %}selected{% endif %}>1</option>
+                                    <option value="2" {% if department_filter == '2' %}selected{% endif %}>2</option>
+                                    <option value="3" {% if department_filter == '3' %}selected{% endif %}>3</option>
+                                    <option value="4" {% if department_filter == '4' %}selected{% endif %}>4</option>
+                                    <option value="5" {% if department_filter == '5' %}selected{% endif %}>5</option>
+                                    <option value="6" {% if department_filter == '6' %}selected{% endif %}>6</option>
+                                    <option value="7" {% if department_filter == '7' %}selected{% endif %}>7</option>
+                                </select>
+                            </div>
+
+                            <!-- All Fields Dropdown -->
+                            <div>
+                                <label for="search_category" class="block text-sm font-medium text-text-dark mb-1">Search By</label>
+                                <select id="search_category" name="search_category"
+                                    class="form-select w-full rounded-lg border-bg-light bg-bg-light text-text-dark focus:border-primary focus:ring-primary shadow-sm h-12">
+                                    <option value="all_fields" {% if search_category == 'all_fields' %}selected{% endif %}>All Fields</option>
+                                    <option value="sn_no" {% if search_category == 'sn_no' %}selected{% endif %}>SN NO</option>
+                                    <option value="asset_tag" {% if search_category == 'asset_tag' %}selected{% endif %}>Asset Tag</option>
+                                    <option value="computer_name" {% if search_category == 'computer_name' %}selected{% endif %}>Computer Name</option>
+                                    <option value="pc_serial_no" {% if search_category == 'pc_serial_no' %}selected{% endif %}>PC Serial No</option>
+                                    <option value="system_model_no" {% if search_category == 'system_model_no' %}selected{% endif %}>System Model No</option>
+                                    <option value="processor" {% if search_category == 'processor' %}selected{% endif %}>Processor</option>
+                                    <option value="ram" {% if search_category == 'ram' %}selected{% endif %}>RAM</option>
+                                    <option value="hdd_ssd" {% if search_category == 'hdd_ssd' %}selected{% endif %}>HDD/SSD</option>
+                                    <option value="mac_address" {% if search_category == 'mac_address' %}selected{% endif %}>MAC Address</option>
+                                    <option value="ip_address" {% if search_category == 'ip_address' %}selected{% endif %}>IP Address</option>
+                                    <option value="subnet" {% if search_category == 'subnet' %}selected{% endif %}>Subnet</option>
+                                    <option value="gateway" {% if search_category == 'gateway' %}selected{% endif %}>Gateway</option>
+                                    <option value="windows_version" {% if search_category == 'windows_version' %}selected{% endif %}>WINDOWS VERSION</option>
+                                    <option value="license_no" {% if search_category == 'license_no' %}selected{% endif %}>LICENCE NO</option>
+                                    <option value="microsoft_office" {% if search_category == 'microsoft_office' %}selected{% endif %}>MICROSOFT OFFICE</option>
+                                    <option value="ms_office_license" {% if search_category == 'ms_office_license' %}selected{% endif %}>MICROSOFT OFFICE LICENCE</option>
+                                    <option value="allotted_to" {% if search_category == 'allotted_to' %}selected{% endif %}>ALLOTTED TO</option>
+                                    <option value="contact_no" {% if search_category == 'contact_no' %}selected{% endif %}>Contact No</option>
+                                    <option value="invoice_no" {% if search_category == 'invoice_no' %}selected{% endif %}>Invoice No</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Search Button -->
+                        <div class="flex justify-center mt-8">
+                            <button type="submit"
+                                class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-text-dark text-lg font-bold leading-normal tracking-[0.015em] shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                                <span class="truncate">Search</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

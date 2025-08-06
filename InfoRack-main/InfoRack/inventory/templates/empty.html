@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Server Error - Inventory Management</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter and Noto Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Customizing Tailwind's default colors with your palette */
+        /* These variables are for reference, actual usage is via tailwind.config.js */
+        :root {
+            --color-primary: #1be7ff;
+            --color-success: #6eeb83;
+            --color-secondary-accent: #e4ff1a;
+            --color-tertiary-accent: #e8aa14;
+            --color-destructive: #ff5714;
+            --color-bg-light: #f0f4f5;
+            --color-text-dark: #101718;
+            --color-text-muted: #5e858d;
+        }
+    </style>
+    <script>
+        // Tailwind CSS configuration to extend theme with custom colors
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        // Using 'Inter' as the primary sans-serif font
+                        sans: ['Inter', '"Noto Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        // Your custom color palette
+                        'primary': '#1be7ff',
+                        'primary-dark': '#00b8e6', /* Defined a darker shade for hover effect */
+                        'success': '#6eeb83',
+                        'secondary-accent': '#e4ff1a',
+                        'tertiary-accent': '#e8aa14',
+                        'destructive': '#ff5714',
+                        'bg-light': '#f0f4f5',
+                        'text-dark': '#101718',
+                        'text-muted': '#5e858d',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-50 to-bg-light p-4 sm:p-6 lg:p-8 font-sans text-text-dark flex items-center justify-center">
+    <!-- Main container for the design root -->
+    <div class="relative flex flex-col bg-white group/design-root overflow-hidden rounded-xl shadow-xl w-full max-w-md mx-auto">
+        <div class="layout-container flex h-full grow flex-col">
+            <!-- Header Section (simplified for error page) -->
+            <header class="flex items-center justify-center whitespace-nowrap border-b border-solid border-b-bg-light px-4 sm:px-10 py-3 bg-white rounded-t-xl">
+                <div class="flex items-center gap-2 sm:gap-4 text-text-dark">
+                    <!-- Logo SVG -->
+                    <div class="size-6 sm:size-8">
+                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 4H17.3334V17.3334H30.6666V30.6666H44V44H4V4Z" fill="currentColor"></path></svg>
+                    </div>
+                    <!-- App Title with enhanced styling -->
+                    <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight tracking-[-0.02em] bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary-accent">
+                        AssetTrack
+                    </h2>
+                </div>
+            </header>
+
+            <!-- Main Content Area - 500 Error -->
+            <div class="px-4 sm:px-10 lg:px-12 flex flex-1 justify-center py-8">
+                <div class="layout-content-container flex flex-col w-full items-center text-center">
+                    <!-- Error Icon -->
+                    <div class="text-destructive text-8xl mb-6">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" fill="currentColor" viewBox="0 0 256 256">
+                            <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-40a8,8,0,0,1,16,0v8a8,8,0,0,1-16,0ZM128,80a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V88A8,8,0,0,1,128,80Z"></path>
+                        </svg>
+                    </div>
+                    <!-- Error Message -->
+                    <p class="text-text-dark tracking-tight text-3xl sm:text-4xl font-extrabold leading-tight mb-4">500 - Server Error</p>
+                    <p class="text-text-muted text-lg leading-relaxed mb-8">
+                        Something went wrong on our end. We're working to fix it. Please try again later.
+                    </p>
+
+                    <!-- Action Button -->
+                    <div class="flex flex-col sm:flex-row gap-4 w-full max-w-sm">
+                        <button type="button"
+                            class="flex-1 cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary text-text-dark text-lg font-bold leading-normal tracking-[0.015em] shadow-md hover:shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                            <span class="truncate">Go to Homepage</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

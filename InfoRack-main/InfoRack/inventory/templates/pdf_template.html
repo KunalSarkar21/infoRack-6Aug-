@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Asset Inventory Report</title>
+<style>
+    @page {
+        size: A4 landscape;
+    }
+
+    body {
+        font-family: sans-serif;
+        font-size: 7.5px;
+        margin: 1cm;
+    }
+    h1 {
+        text-align: center;
+        color: #101718;
+        font-size: 16px;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        /* It's better to remove table-layout: fixed; if you want automatic page breaks on wide content */
+    }
+    th, td {
+        border: 1px solid #ccc;
+        padding: 4px;
+        text-align: left;
+        /* Let the text wrap naturally */
+        vertical-align: top;
+    }
+    th {
+        background-color: #f0f4f5;
+        font-weight: bold;
+    }
+    /* Set max-widths instead of fixed widths to allow columns to adjust */
+    th:nth-child(1), td:nth-child(1) { max-width: 4%; }
+    th:nth-child(2), td:nth-child(2) { max-width: 6%; }
+    th:nth-child(3), td:nth-child(3) { max-width: 7%; }
+    th:nth-child(4), td:nth-child(4) { max-width: 5%; }
+    th:nth-child(5), td:nth-child(5) { max-width: 6%; }
+    th:nth-child(6), td:nth-child(6) { max-width: 6%; }
+    th:nth-child(7), td:nth-child(7) { max-width: 4%; }
+    th:nth-child(8), td:nth-child(8) { max-width: 5%; }
+    th:nth-child(9), td:nth-child(9) { max-width: 6%; }
+    th:nth-child(10), td:nth-child(10) { max-width: 6%; }
+    th:nth-child(11), td:nth-child(11) { max-width: 5%; }
+    th:nth-child(12), td:nth-child(12) { max-width: 5%; }
+    th:nth-child(13), td:nth-child(13) { max-width: 6%; }
+    th:nth-child(14), td:nth-child(14) { max-width: 6%; }
+    th:nth-child(15), td:nth-child(15) { max-width: 6%; }
+    th:nth-child(16), td:nth-child(16) { max-width: 6%; }
+    th:nth-child(17), td:nth-child(17) { max-width: 6%; }
+    th:nth-child(18), td:nth-child(18) { max-width: 6%; }
+    th:nth-child(19), td:nth-child(19) { max-width: 6%; }
+
+    thead {
+        display: table-header-group;
+    }
+    tr {
+        page-break-inside: avoid;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+    <h1>Asset Inventory Report</h1>
+    
+    {% if allotted_to or start_date or end_date %}
+        <p><strong>Filters Applied:</strong></p>
+        <ul>
+            {% if allotted_to %}<li>Allotted To: {{ allotted_to }}</li>{% endif %}
+            {% if start_date %}<li>Created After: {{ start_date }}</li>{% endif %}
+            {% if end_date %}<li>Created Before: {{ end_date }}</li>{% endif %}
+        </ul>
+    {% endif %}
+
+    <table>
+        <thead>
+            <tr>
+                <th>SN NO</th>
+                <th>ASSET TAG</th>
+                <th>COMPUTER NAME</th>
+                <th>PC SERIAL NO</th>
+                <th>SYSTEM MODEL NO</th>
+                <th>PROCESSOR</th>
+                <th>RAM</th>
+                <th>HDD/SSD</th>
+                <th>MAC ADDRESS</th>
+                <th>IP ADDRESS</th>
+                <th>SUBNET</th>
+                <th>GATEWAY</th>
+                <th>WINDOWS VERSION</th>
+                <th>LICENSE NO</th>
+                <th>MICROSOFT OFFICE</th>
+                <th>MS OFFICE LICENSE</th>
+                <th>ALLOTTED TO</th>
+                <th>CONTACT NO</th>
+                <th>INVOICE</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for asset in assets %}
+            <tr>
+                <td>{{ asset.sn_no }}</td>
+                <td>{{ asset.asset_tag }}</td>
+                <td>{{ asset.computer_name }}</td>
+                <td>{{ asset.pc_serial_no }}</td>
+                <td>{{ asset.system_model_no }}</td>
+                <td>{{ asset.processor }}</td>
+                <td>{{ asset.ram }}</td>
+                <td>{{ asset.hdd_ssd }}</td>
+                <td>{{ asset.mac_address }}</td>
+                <td>{{ asset.ip_address }}</td>
+                <td>{{ asset.subnet }}</td>
+                <td>{{ asset.gateway }}</td>
+                <td>{{ asset.windows_version }}</td>
+                <td>{{ asset.license_no }}</td>
+                <td>{{ asset.microsoft_office }}</td>
+                <td>{{ asset.ms_office_license }}</td>
+                <td>{{ asset.allotted_to }}</td>
+                <td>{{ asset.contact_no }}</td>
+                <td>
+    {% if asset.invoice_absolute_url %}
+        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+            <a href="{{ asset.invoice_absolute_url }}" target="_blank">View Invoice</a>
+        </div>
+    {% else %}
+        <div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+            N/A
+        </div>
+    {% endif %}
+</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="19" class="text-center">No assets found matching the criteria.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
